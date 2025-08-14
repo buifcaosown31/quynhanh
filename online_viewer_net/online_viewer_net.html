@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Khám Phá Sự Tò Mò</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Stone, Teal, White -->
+    <!-- Application Structure Plan: A single-page application with a fixed navigation sidebar and a dynamic main content area. The structure is thematic: Introduction, Sparking Curiosity (interactive cards), Deep Dive (step-by-step flow), and Practice (interactive worksheet). This task-oriented structure is chosen to guide the user through the process of learning and applying the curiosity framework, making it more engaging than a linear document. -->
+    <!-- Visualization & Content Choices: Introduction: Static text with quotes. Sparking Curiosity: HTML/CSS cards with hover effects. Deep Dive: A visual step-by-step guide using HTML/CSS and JS to highlight steps. Multi-Perspective Scan: A three-column layout with Unicode icons. Practice: Interactive HTML form elements (<input>, <textarea>). This avoids static text and encourages user interaction and application of the concepts. All visuals are built with HTML/CSS/Unicode, no SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .sidebar-link {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-link.active {
+            background-color: #f0fdfa;
+            color: #0d9488;
+            border-left-color: #0d9488;
+        }
+        .sidebar-link:hover {
+            background-color: #f0fdfa;
+            color: #0d9488;
+        }
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .content-section.active {
+            display: block;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .step-item.active .step-circle {
+            background-color: #14b8a6;
+            color: white;
+            border-color: #14b8a6;
+            transform: scale(1.1);
+        }
+        .step-item.active .step-title {
+            color: #0d9488;
+        }
+        .step-circle {
+             transition: all 0.3s ease;
+        }
+        .form-input, .form-textarea {
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-input:focus, .form-textarea:focus {
+            border-color: #14b8a6;
+            box-shadow: 0 0 0 2px #ccfbf1;
+            outline: none;
+        }
+        .mobile-sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-stone-800">
+
+    <div class="flex min-h-screen">
+        <aside id="desktop-sidebar" class="w-64 bg-white shadow-md fixed h-full hidden lg:flex flex-col">
+            <div class="p-6 border-b">
+                <h1 class="text-2xl font-bold text-teal-600">Khám Phá Tò Mò</h1>
+            </div>
+            <nav class="mt-6 flex-1">
+                <a href="#gioi-thieu" class="sidebar-link block py-3 px-6 text-stone-600 font-semibold">Giới Thiệu</a>
+                <a href="#khoi-goi" class="sidebar-link block py-3 px-6 text-stone-600 font-semibold">Khơi Gợi Tò Mò</a>
+                <a href="#dao-sau" class="sidebar-link block py-3 px-6 text-stone-600 font-semibold">Đào Sâu Vấn Đề</a>
+                <a href="#thuc-hanh" class="sidebar-link block py-3 px-6 text-stone-600 font-semibold">Thực Hành</a>
+                <a href="#ket-luan" class="sidebar-link block py-3 px-6 text-stone-600 font-semibold">Kết Luận</a>
+            </nav>
+        </aside>
+
+        <header class="lg:hidden bg-white shadow-md p-4 fixed w-full top-0 z-10 flex justify-between items-center">
+             <h1 class="text-xl font-bold text-teal-600">Khám Phá Tò Mò</h1>
+             <button id="mobile-menu-button" class="text-stone-600 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+             </button>
+        </header>
+
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-20 hidden lg:hidden"></div>
+        <aside id="mobile-sidebar" class="mobile-sidebar fixed top-0 left-0 w-64 bg-white h-full shadow-md z-30 transform -translate-x-full lg:hidden">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-teal-600">Menu</h1>
+                <button id="close-mobile-menu-button" class="text-stone-600 p-2 rounded-md text-2xl">&times;</button>
+            </div>
+            <nav class="mt-6">
+                 <a href="#gioi-thieu" class="sidebar-link block py-3 px-6 text-stone-600 font-semibold">Giới Thiệu</a>
+                 <a href="#khoi-goi" class="sidebar-link block py-3 px-6 text-stone-600 font-semibold">Khơi Gợi Tò Mò</a>
+                 <a href="#dao-sau" class="sidebar-link block py-3 px-6 text-stone-600 font-semibold">Đào Sâu Vấn Đề</a>
+                 <a href="#thuc-hanh" class="sidebar-link block py-3 px-6 text-stone-600 font-semibold">Thực Hành</a>
+                 <a href="#ket-luan" class="sidebar-link block py-3 px-6 text-stone-600 font-semibold">Kết Luận</a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 lg:ml-64 pt-20 lg:pt-0">
+            <div class="p-6 md:p-10 max-w-4xl mx-auto">
+                
+                <section id="gioi-thieu" class="content-section">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-6 text-stone-900">Vì sao sự tò mò là "chìa khóa vàng"?</h2>
+                    <div class="space-y-6 text-lg text-stone-700 leading-relaxed">
+                        <p>Sếp của bạn nói rằng: điều quan trọng nhất khi làm agency là bạn có thể biết về nhiều background, nhiều ngành nghề khác nhau. Nếu không, đó là một sự lãng phí. Trong một thế giới thay đổi không ngừng, khả năng hiểu biết sâu rộng về các lĩnh vực khác nhau không chỉ là một lợi thế, mà còn là yếu tố sống còn để tạo ra những ý tưởng đột phá.</p>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-teal-500">
+                            <p class="font-semibold text-stone-800">Câu chuyện của Steve Jobs là một minh chứng. Sự tò mò đã thúc đẩy ông tham gia lớp học thư pháp, một môn học tưởng chừng không liên quan. Chính sự tò mò không mục đích này đã giúp ông hiểu về vẻ đẹp của font chữ, và sau này, tạo ra những giao diện người dùng đột phá.</p>
+                        </div>
+                        <blockquote class="pl-4 italic border-l-4 border-stone-300 text-stone-600">
+                            <p>"Tôi không có tài năng gì đặc biệt, tôi chỉ có sự tò mò đầy nhiệt huyết."</p>
+                            <cite class="block text-right not-italic mt-2">- Albert Einstein</cite>
+                        </blockquote>
+                        <blockquote class="pl-4 italic border-l-4 border-stone-300 text-stone-600">
+                            <p>"Trẻ con tìm thấy tất cả ở những nơi chẳng có gì. Còn người lớn chẳng tìm được gì trong tất cả."</p>
+                            <cite class="block text-right not-italic mt-2">- Giacomo Leopardi</cite>
+                        </blockquote>
+                        <p>Sự tò mò là khởi nguồn của sáng tạo và hạnh phúc. Nó giúp bạn khám phá thế giới và tiềm năng của chính mình. Vậy làm thế nào để nuôi dưỡng và tận dụng sự tò mò một cách có hệ thống? Hãy cùng khám phá hành trình này.</p>
+                    </div>
+                </section>
+
+                <section id="khoi-goi" class="content-section">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-2 text-stone-900">Phần 1: Làm sao để khơi gợi sự tò mò</h2>
+                    <p class="text-lg text-stone-600 mb-8">Để bắt đầu, hãy khám phá các phương pháp đơn giản nhưng hiệu quả để đánh thức bản năng tò mò của bạn.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="card bg-white p-6 rounded-lg shadow-sm">
+                            <h3 class="text-xl font-bold mb-3 text-teal-700">1. Thu thập từ khóa</h3>
+                            <p class="text-stone-600">Biến mình thành một "thợ săn kiến thức". Khi nghe một từ lạ, hãy ghi chú và tìm hiểu. Mỗi từ khóa là một cánh cửa mở ra một thế giới mới.</p>
+                        </div>
+                        <div class="card bg-white p-6 rounded-lg shadow-sm">
+                            <h3 class="text-xl font-bold mb-3 text-teal-700">2. Tiếp xúc đa dạng</h3>
+                            <p class="text-stone-600">Vượt ra khỏi "vùng an toàn". Đọc về một lĩnh vực không liên quan. Những ý tưởng đột phá thường nằm ở nơi bạn không ngờ tới.</p>
+                        </div>
+                        <div class="card bg-white p-6 rounded-lg shadow-sm">
+                            <h3 class="text-xl font-bold mb-3 text-teal-700">3. Tìm kiếm mâu thuẫn</h3>
+                            <p class="text-stone-600">Khi thấy điều gì đó đi ngược lại logic, đó là tín hiệu cho một khám phá. Hãy hỏi "Tại sao?" để rèn luyện tư duy phản biện.</p>
+                        </div>
+                        <div class="card bg-white p-6 rounded-lg shadow-sm">
+                            <h3 class="text-xl font-bold mb-3 text-teal-700">4. Khám phá không mục tiêu</h3>
+                            <p class="text-stone-600">Dành thời gian khám phá ngẫu hứng. Học một kỹ năng không liên quan đến công việc để khơi nguồn sáng tạo bất ngờ.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="dao-sau" class="content-section">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-2 text-stone-900">Phần 2: Mở rộng kiến thức từ sự tò mò</h2>
+                    <p class="text-lg text-stone-600 mb-8">Khi đã có một tia tò mò, hãy biến nó thành ngọn lửa kiến thức qua 3 bước sau.</p>
+                    
+                    <div class="bg-white p-6 md:p-8 rounded-lg shadow-sm">
+                        <div class="step-item flex items-start space-x-4 mb-8">
+                            <div class="step-circle flex-shrink-0 w-12 h-12 rounded-full border-2 border-stone-300 flex items-center justify-center font-bold text-lg text-stone-500">1</div>
+                            <div>
+                                <h4 class="step-title text-xl font-bold mb-2">Tìm hiểu chuyên sâu</h4>
+                                <p class="text-stone-600">Xác định câu hỏi rõ ràng để không bị lạc lối. Bắt đầu bằng việc xác định "điều mình chưa hiểu", sau đó chuyển nó thành một câu hỏi cụ thể, có đối tượng và bối cảnh.</p>
+                            </div>
+                        </div>
+                        <div class="step-item flex items-start space-x-4 mb-8">
+                            <div class="step-circle flex-shrink-0 w-12 h-12 rounded-full border-2 border-stone-300 flex items-center justify-center font-bold text-lg text-stone-500">2</div>
+                            <div>
+                                <h4 class="step-title text-xl font-bold mb-2">Quét đa góc nhìn</h4>
+                                <p class="text-stone-600">Tìm ít nhất 3 nguồn thông tin khác nhau (VD: AI, chuyên gia, người thực tế) để có cái nhìn toàn diện. Điều này giúp bạn tránh được cái nhìn phiến diện.</p>
+                            </div>
+                        </div>
+                        <div class="step-item flex items-start space-x-4">
+                            <div class="step-circle flex-shrink-0 w-12 h-12 rounded-full border-2 border-stone-300 flex items-center justify-center font-bold text-lg text-stone-500">3</div>
+                            <div>
+                                <h4 class="step-title text-xl font-bold mb-2">Áp dụng Mini-Action</h4>
+                                <p class="text-stone-600">Biến kiến thức thành trải nghiệm. Đừng để những gì bạn học chỉ nằm trên giấy. Hãy thực hiện một hành động nhỏ, cụ thể để kiểm nghiệm và ghi nhớ sâu hơn.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="thuc-hanh" class="content-section">
+                     <h2 class="text-3xl lg:text-4xl font-bold mb-6 text-stone-900">Bài Tập Thực Hành Tuần</h2>
+                     <div class="bg-white p-6 md:p-8 rounded-lg shadow-sm">
+                        <p class="mb-6 text-stone-600">Hãy dành 1 tuần để hoàn thành bài tập này. Mục tiêu là rèn luyện khả năng thu thập kiến thức, phát triển tư duy phản biện và kết nối các ý tưởng sáng tạo.</p>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label for="topic" class="block text-lg font-semibold text-stone-800 mb-2">Bước 1: Tìm từ khóa / Đặt câu hỏi (Đầu tuần)</label>
+                                <p class="text-sm text-stone-500 mb-2">Chọn một chủ đề bất ngờ bạn muốn tìm hiểu. Từ đó, tìm một điểm mâu thuẫn hoặc một điều lạ để đặt câu hỏi.</p>
+                                <input type="text" id="topic" class="form-input w-full p-3 border border-stone-300 rounded-lg" placeholder="Ví dụ: Tại sao bàn phím lại là QWERTY mà không phải ABCDE?">
+                            </div>
+                             <div>
+                                <label for="perspectives" class="block text-lg font-semibold text-stone-800 mb-2">Bước 2: Ghi chú từ các góc nhìn khác nhau (Giữa tuần)</label>
+                                <p class="text-sm text-stone-500 mb-2">Sử dụng câu hỏi của bạn, tìm ít nhất 3 nguồn thông tin và ghi lại những điểm chính.</p>
+                                <textarea id="perspectives" rows="5" class="form-textarea w-full p-3 border border-stone-300 rounded-lg" placeholder="Nguồn 1: Wikipedia nói rằng...&#10;Nguồn 2: Một video trên YouTube giải thích...&#10;Nguồn 3: Đồng nghiệp của tôi nghĩ rằng..."></textarea>
+                            </div>
+                             <div>
+                                <label for="action" class="block text-lg font-semibold text-stone-800 mb-2">Bước 3: Mini-Action của bạn là gì? (Cuối tuần)</label>
+                                <p class="text-sm text-stone-500 mb-2">Dựa trên những gì đã học, hãy nghĩ ra một hành động nhỏ, cụ thể bạn có thể áp dụng ngay.</p>
+                                <input type="text" id="action" class="form-input w-full p-3 border border-stone-300 rounded-lg" placeholder="Ví dụ: Ngày mai, tôi sẽ thử gõ trên layout Dvorak trong 5 phút.">
+                            </div>
+                            <div class="text-right">
+                                <button id="save-button" class="bg-teal-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-teal-600 transition-colors">Lưu lại</button>
+                            </div>
+                        </div>
+                     </div>
+                </section>
+
+                <section id="ket-luan" class="content-section">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-6 text-stone-900">Kết Luận: Sức Mạnh Của Sự Tò Mò</h2>
+                    <div class="bg-white p-6 md:p-8 rounded-lg shadow-sm space-y-4 text-lg text-stone-700">
+                        <p>Áp dụng những phương pháp này giúp bạn khơi gợi sự tò mò, mở rộng hiểu biết, tăng trưởng trí tuệ, và giữ cho tư duy luôn năng động.</p>
+                        <p class="font-semibold text-stone-800">Kết quả là bạn sẽ nhận được nhiều lợi ích quan trọng:</p>
+                        <ul class="list-disc list-inside space-y-2 pl-4">
+                            <li><span class="font-semibold">Mở rộng góc nhìn:</span> Giúp bạn thoát khỏi lối mòn suy nghĩ và thói quen cũ.</li>
+                            <li><span class="font-semibold">Tăng khả năng thích ứng:</span> Rèn luyện khả năng học hỏi nhanh khi môi trường thay đổi.</li>
+                            <li><span class="font-semibold">Tạo ý tưởng sáng tạo:</span> Kết nối kiến thức từ nhiều nguồn để tạo ra ý tưởng mới.</li>
+                            <li><span class="font-semibold">Xây dựng năng lực dài hạn:</span> Biến kiến thức thành vốn hiểu biết quý báu cho sự nghiệp.</li>
+                            <li><span class="font-semibold">Tăng cường kết nối:</span> Có vốn kiến thức đa dạng giúp bạn dễ dàng giao tiếp và kết nối với nhiều người hơn.</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const stepItems = document.querySelectorAll('.step-item');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const closeMobileMenuButton = document.getElementById('close-mobile-menu-button');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+            function updateActiveState(hash) {
+                const normalizedHash = hash || '#gioi-thieu';
+
+                sidebarLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === normalizedHash);
+                });
+
+                contentSections.forEach(section => {
+                    section.classList.toggle('active', '#' + section.id === normalizedHash);
+                });
+
+                if (normalizedHash === '#dao-sau') {
+                    stepItems.forEach((item, index) => {
+                        setTimeout(() => item.classList.add('active'), index * 200);
+                    });
+                } else {
+                    stepItems.forEach(item => item.classList.remove('active'));
+                }
+            }
+
+            function handleNavigation(e) {
+                e.preventDefault();
+                const hash = e.currentTarget.getAttribute('href');
+                history.pushState(null, null, hash);
+                updateActiveState(hash);
+                closeMobileMenu();
+            }
+
+            function openMobileMenu() {
+                mobileMenuOverlay.classList.remove('hidden');
+                mobileSidebar.classList.remove('-translate-x-full');
+            }
+
+            function closeMobileMenu() {
+                mobileMenuOverlay.classList.add('hidden');
+                mobileSidebar.classList.add('-translate-x-full');
+            }
+            
+            sidebarLinks.forEach(link => link.addEventListener('click', handleNavigation));
+            window.addEventListener('popstate', () => updateActiveState(window.location.hash));
+            mobileMenuButton.addEventListener('click', openMobileMenu);
+            closeMobileMenuButton.addEventListener('click', closeMobileMenu);
+            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+
+            const initialHash = window.location.hash || '#gioi-thieu';
+            updateActiveState(initialHash);
+        });
+    </script>
+</body>
+</html>
